@@ -1,0 +1,47 @@
+menu "Project Settings"
+
+    choice WIFI_MODE
+        prompt "WiFi Mode"
+        default WIFI_MODE_STA
+        help
+            Select the WiFi mode for the device.
+
+        config WIFI_MODE_STA
+            bool "Station (STA) Mode"
+
+        config WIFI_MODE_AP
+            bool "Access Point (AP) Mode"
+
+    endchoice
+
+    config WIFI_SSID
+        string "STA WiFi SSID"
+        default "my_wifi"
+        help
+            SSID of the WiFi network to connect to.
+
+    config WIFI_PASSWORD
+        string "STA WiFi Password"
+        default "password"
+        help
+            Password of the WiFi network.
+
+    config AP_WIFI_SSID
+        string "AP WiFi SSID"
+        default "esp32-device"
+        help
+            SSID of the Access Point to be created.
+
+    config AP_WIFI_PASSWORD
+        string "AP WiFi Password"
+        default "password1234"
+        help
+            Password for the Access Point. Must be at least 8 characters.
+
+    config MDNS_HOSTNAME
+        string "mDNS Hostname"
+        default "esp32"
+        help
+            mDNS name to be visible on the network (e.g., esp32.local).
+
+endmenu
